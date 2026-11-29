@@ -55,6 +55,7 @@ import org.valkyrienskies.mod.common.shipObjectWorld
 import org.valkyrienskies.mod.common.util.settings
 import org.valkyrienskies.mod.common.util.toJOML
 import org.valkyrienskies.mod.common.util.toMinecraft
+import org.valkyrienskies.mod.common.util.transformPosition
 import java.lang.ref.WeakReference
 import kotlin.math.abs
 import kotlin.math.max
@@ -280,7 +281,7 @@ internal object MixinAbstractContraptionEntityLogic {
     }
 
     internal fun overwriteShouldActorTrigger(entity: AbstractContraptionEntity, context: MovementContext, actorPosition: Vec3, gridPosition: BlockPos): Boolean {
-        val previousPosition = context.position ?: return false
+        var previousPosition = context.position ?: return false
 
         val ship = context.world.getShipManagingPos(actorPosition)
 
@@ -326,6 +327,8 @@ internal object MixinAbstractContraptionEntityLogic {
 
         var relativeMotion = contextAccessor.motion
         relativeMotion = entity.reverseRotation(relativeMotion, 1f)
+        relativeMotion = ship?.transform?.worldToShip?.transformDirection(relativeMotion.toJOML(), Vector3d())?.toMinecraft() ?: relativeMotion
+        //previousPosition = ship?.transform?.shipToWorld?.transformPosition(previousPosition) ?: previousPosition
         contextAccessor.relativeMotion = relativeMotion
 
         return (BlockPos.containing(previousPosition) != gridPosition
