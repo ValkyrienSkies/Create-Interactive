@@ -35,7 +35,7 @@ internal object MixinMinecraftLogic {
         gameMode: MultiPlayerGameMode,
         player: LocalPlayer,
         interactionHand: InteractionHand,
-        blockHitResult: BlockHitResult,
+        blockHitResult: BlockHitResult?,
         operation: Operation<InteractionResult>,
     ): InteractionResult {
         val result = operation.call(gameMode, player, interactionHand, blockHitResult)
